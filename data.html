@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="داده‌ها و منابع بازی Rentris — فهرست کامل ارقام رانت و فساد در ایران با تاریخ خبر، نرخ دلار روز و منبع هر ردیف.">
+  <meta name="author" content="Alireza Chamanzar (alirezach)">
+  <meta property="og:title" content="داده‌ها و منابع — Rentris">
+  <meta property="og:description" content="An interactive Tetris game built on Iran's rent & corruption data">
+  <meta property="og:url" content="https://alirezach.github.io/rentris/data.html">
+  <meta property="og:type" content="website">
+  <title>داده‌ها و منابع — Rentris</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='1' fill='%23FFC53D'/%3E%3Crect x='13' y='2' width='9' height='9' rx='1' fill='%23FF3B30'/%3E%3Crect x='2' y='13' width='9' height='9' rx='1' fill='%232EC8FF'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1' fill='%233DFF7A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-data">
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <div class="app">
+    <header class="topbar" role="banner">
+      <a class="brand" href="index.html" aria-label="Rentris — صفحهٔ اصلی">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="9.5" height="9.5" rx="2" fill="#FFC53D"></rect>
+          <rect x="13" y="1.5" width="9.5" height="9.5" rx="2" fill="#FF3B30"></rect>
+          <rect x="1.5" y="13" width="9.5" height="9.5" rx="2" fill="#2EC8FF"></rect>
+          <rect x="13" y="13" width="9.5" height="9.5" rx="2" fill="#3DFF7A"></rect>
+        </svg>
+        <div class="brand-text">
+          <strong>Rentris</strong>
+          <span class="brand-unit">تتریسِ داده‌های رانت و فساد در ایران</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="ناوبری اصلی">
+        <a class="nav-link" href="play.html">شروع بازی</a>
+        <a class="icon-link" href="https://github.com/alirezach" target="_blank" rel="noopener" aria-label="گیت‌هاب سازنده — github.com/alirezach" title="GitHub — alirezach">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/alirezachamanzar/" target="_blank" rel="noopener" aria-label="لینکدین سازنده — Alireza Chamanzar" title="LinkedIn — Alireza Chamanzar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 .02 2.5 2.5 0 0 1 5-.02zM.5 8h4.5v15.5H.5V8zm7.5 0h4.3v2.1h.06c.6-1.13 2.06-2.33 4.24-2.33 4.53 0 5.37 2.98 5.37 6.86v8.87h-4.5v-7.87c0-1.88-.03-4.3-2.62-4.3-2.63 0-3.03 2.05-3.03 4.16v8H8V8z"></path></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main class="data-main" id="main">
+      <section class="data-head" aria-labelledby="data-title">
+        <div class="panel-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>داده‌ها و منابع</span>
+        </div>
+        <h1 id="data-title">پشت هر بلوک چه رقمی است؟</h1>
+        <p class="data-lead">هر بلوک بازی یک ردیف واقعی است. این‌جا مبلغ به همت، معادل دلاری با نرخ دلار روزِ خبر، تاریخ و منبع همان رقم را یک‌جا می‌بینی. جمع پرونده‌های فساد خودکار از جمع همین ردیف‌ها ساخته می‌شود.</p>
+
+        <div class="data-summary-grid" aria-label="خلاصهٔ داده‌ها">
+          <div class="stat">
+            <span class="stat-k">بلوک واقعی</span>
+            <strong class="stat-v" data-stat="blocks">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-k">پروندهٔ فساد</span>
+            <strong class="stat-v" data-stat="cases">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-k">جمع پرونده‌های فساد</span>
+            <strong class="stat-v"><span data-stat="corruption-hmlt">—</span> <small>همت</small></strong>
+          </div>
+          <div class="stat">
+            <span class="stat-k">معادل دلاری جمع فساد</span>
+            <strong class="stat-v"><span data-stat="corruption-usd">—</span> <small>میلیارد دلار</small></strong>
+          </div>
+        </div>
+
+        <p class="method-note">معادل دلاری هر ردیف از مبلغ به همت و نرخ دلار همان روزِ خبر (از آرشیو <a href="https://github.com/alirezach/usd2Rials-tracker" target="_blank" rel="noopener">usd2Rials-tracker</a>) حساب می‌شود؛ جایی که خودِ خبر رقم دلاری یا یورویی داده، همان رقم ملاک است. ردیف‌هایی که بر پایهٔ گزارش یا ادعا هستند، در توضیحشان همین نکته آمده است.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources-title">
+        <div class="section-head">
+          <h2 id="sources-title">فهرست کامل ردیف‌ها</h2>
+          <span class="chip" id="data-count">در حال بارگذاری…</span>
+        </div>
+        <div id="sources-list" class="sources-list" aria-live="polite">
+          <div class="skeleton-list" aria-hidden="true">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="credits-section" aria-labelledby="credits-title">
+        <div class="section-head">
+          <h2 id="credits-title">منبع‌ها و اعتبار</h2>
+        </div>
+        <div class="source-card" aria-label="اعتبار منبع">
+          <dl>
+            <div><dt>آموزش، سلامت و یارانه</dt><dd><a href="https://shenasname.ir/b1404/65150-%d9%84%d8%a7%db%8c%d8%ad%d9%87-%d8%a8%d9%88%d8%af%d8%ac%d9%87-%d8%b3%d8%a7%d9%84-%db%b1%db%b4%db%b0%db%b4-%da%a9%d9%84-%da%a9%d8%b4%d9%88%d8%b1" target="_blank" rel="noopener">لایحهٔ ۱۴۰۴</a> · <a href="https://report.mrc.ir/" target="_blank" rel="noopener">مرکز پژوهش‌های مجلس</a></dd></div>
+            <div><dt>نرخ دلار هر خبر</dt><dd><a href="https://github.com/alirezach/usd2Rials-tracker" target="_blank" rel="noopener">مخزن گیت‌هاب: usd2Rials-tracker</a></dd></div>
+            <div><dt>پرونده‌های فساد</dt><dd><a href="https://fa.wikipedia.org/wiki/%D9%81%D8%B3%D8%A7%D8%AF%D9%87%D8%A7%DB%8C_%D9%85%D8%A7%D9%84%DB%8C_%D8%AC%D9%85%D9%87%D9%88%D8%B1%DB%8C_%D8%A7%D8%B3%D9%84%D8%A7%D9%85%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86" target="_blank" rel="noopener">فهرست ویکی‌پدیا</a> · <a href="https://fa.wikipedia.org/wiki/%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D8%B3%E2%80%8C%D9%87%D8%A7%DB%8C_%D9%85%D8%A7%D9%84%DB%8C_%D8%AF%D8%B1_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86" target="_blank" rel="noopener">اختلاس‌های مالی در ایران</a> · <a href="https://parsi.euronews.com/2026/08/31/bribery-money-laundering-25-major-corruption-cases-in-the-islamic-republic-of-iran" target="_blank" rel="noopener">یورونیوز</a></dd></div>
+            <div><dt>تراستی‌های نفتی و تأمین اجتماعی</dt><dd><a href="https://www.ilna.ir/%D8%A8%D8%AE%D8%B4-%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1%DB%8C-9/1845239-%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D8%B3-%D8%AA%D8%B1%D8%A7%D8%B3%D8%AA%DB%8C-%D9%87%D8%A7-%D8%A8%DB%8C%D8%B4-%D8%A7%D8%B2-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1-%DA%A9%D9%84-%D8%A8%D8%AF%D9%87%DB%8C-%D8%AF%D9%88%D9%84%D8%AA-%D8%A8%D9%87-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-%D8%B3%D8%AA-%D8%A8%D8%A7%D8%B2%D9%86%D8%B4%D8%B3%D8%AA%DA%AF%D8%A7%D9%86-%D8%A8%DB%8C-%D9%BE%D9%88%D9%84%DB%8C-%D8%B1%D8%A7-%D9%86%D9%85%DB%8C-%D9%BE%D8%B0%DB%8C%D8%B1%D9%86%D8%AF" target="_blank" rel="noopener">ایلنا</a> · <a href="https://rooziato.com/2026800791/yashar-soltani-oil-trustees-shamkhani-razavi/" target="_blank" rel="noopener">روزیتو</a> · <a href="https://iranwire.com/fa/news-1/159196-%D8%A7%D8%B2-%D8%B4%D9%85%D8%AE%D8%A7%D9%86%DB%8C-%D8%AA%D8%A7-%D9%88%D8%A7%D8%B3%D8%B7%D9%87-%DA%86%DB%8C%D9%86%DB%8C-%D8%A7%D9%81%D8%B4%D8%A7%DA%AF%D8%B1%DB%8C-%DB%8C%D8%A7%D8%B4%D8%A7%D8%B1-%D8%B3%D9%84%D8%B7%D8%A7%D9%86%DB%8C-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%87%DB%8C%D9%87%D8%A7%DB%8C-%D9%85%DB%8C%D9%84%DB%8C%D8%A7%D8%B1%D8%AF%DB%8C-%D9%86%D9%81%D8%AA/" target="_blank" rel="noopener">ایران‌وایر</a></dd></div>
+            <div><dt>فونت فارسی</dt><dd><a href="https://rastikerdar.github.io/vazir-code-font/" target="_blank" rel="noopener">وزیرکد</a></dd></div>
+            <div><dt>ایده و فرم بازی</dt><dd><a href="https://informationisbeautiful.net/visualizations/debtris/" target="_blank" rel="noopener">Debtris — Information is Beautiful (David McCandless)</a></dd></div>
+            <div><dt>سازنده</dt><dd><a href="https://github.com/alirezach" target="_blank" rel="noopener">Alireza Chamanzar (alirezach)</a> · <a href="https://www.linkedin.com/in/alirezachamanzar/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
+            <div><dt>کد پروژه</dt><dd><a href="https://github.com/alirezach/rentris" target="_blank" rel="noopener">github.com/alirezach/rentris</a></dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Rentris</strong> — تتریسِ داده‌های رانت و فساد در ایران.
+        ایده و فرم بازی از
+        <a href="https://informationisbeautiful.net/visualizations/debtris/" target="_blank" rel="noopener">Debtris — Information is Beautiful</a>
+        (اثر دیوید مک‌کندلس) گرفته شده است.
+        ساختهٔ <a href="https://github.com/alirezach" target="_blank" rel="noopener">Alireza Chamanzar</a> ·
+        <a href="https://www.linkedin.com/in/alirezachamanzar/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/alirezach/rentris" target="_blank" rel="noopener">github.com/alirezach/rentris</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

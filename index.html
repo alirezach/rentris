@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Rentris — تتریسِ داده‌های رانت و فساد در ایران: بازی بلوک‌های فساد مالی و بدهی‌های عمومی ایران؛ پرونده‌های فساد، نفت، یارانه و بودجهٔ آموزش و سلامت با ایده و فرم Debtris (Information is Beautiful) و فونت وزیرکد.">
+  <meta name="author" content="Alireza Chamanzar (alirezach)">
+  <meta property="og:title" content="Rentris — تتریسِ داده‌های رانت و فساد در ایران">
+  <meta property="og:description" content="An interactive Tetris game built on Iran's rent & corruption data">
+  <meta property="og:url" content="https://alirezach.github.io/rentris/">
+  <meta property="og:type" content="website">
+  <title>Rentris — تتریسِ داده‌های رانت و فساد در ایران</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='1' fill='%23FFC53D'/%3E%3Crect x='13' y='2' width='9' height='9' rx='1' fill='%23FF3B30'/%3E%3Crect x='2' y='13' width='9' height='9' rx='1' fill='%232EC8FF'/%3E%3Crect x='13' y='13' width='9' height='9' rx='1' fill='%233DFF7A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <div class="app">
+    <header class="topbar" role="banner">
+      <a class="brand" href="index.html" aria-label="Rentris — صفحهٔ اصلی">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="9.5" height="9.5" rx="2" fill="#FFC53D"></rect>
+          <rect x="13" y="1.5" width="9.5" height="9.5" rx="2" fill="#FF3B30"></rect>
+          <rect x="1.5" y="13" width="9.5" height="9.5" rx="2" fill="#2EC8FF"></rect>
+          <rect x="13" y="13" width="9.5" height="9.5" rx="2" fill="#3DFF7A"></rect>
+        </svg>
+        <div class="brand-text">
+          <strong>Rentris</strong>
+          <span class="brand-unit">تتریسِ داده‌های رانت و فساد در ایران</span>
+        </div>
+      </a>
+
+      <nav class="top-nav" aria-label="ناوبری اصلی">
+        <a class="nav-link" href="data.html">داده‌ها و منابع</a>
+        <a class="icon-link" href="https://github.com/alirezach" target="_blank" rel="noopener" aria-label="گیت‌هاب سازنده — github.com/alirezach" title="GitHub — alirezach">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"></path></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/alirezachamanzar/" target="_blank" rel="noopener" aria-label="لینکدین سازنده — Alireza Chamanzar" title="LinkedIn — Alireza Chamanzar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1-5 .02 2.5 2.5 0 0 1 5-.02zM.5 8h4.5v15.5H.5V8zm7.5 0h4.3v2.1h.06c.6-1.13 2.06-2.33 4.24-2.33 4.53 0 5.37 2.98 5.37 6.86v8.87h-4.5v-7.87c0-1.88-.03-4.3-2.62-4.3-2.63 0-3.03 2.05-3.03 4.16v8H8V8z"></path></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main class="home-main" id="main">
+      <section class="hero-panel home-hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="panel-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>بازی داده‌های رانت و فساد در ایران</span>
+          </div>
+          <h1 id="hero-title">بلوک‌های فساد را بچین، عدد را ببین</h1>
+          <p class="hero-body">هر بلوک یک رقم واقعی از فساد مالی و بدهی‌های عمومی ایران است: پرونده‌های فساد، نفت، یارانه، بودجه‌ای که در معرض فساد است و بدهی دولت به تأمین اجتماعی. بلوک‌ها می‌افتند، روی هم انباشته می‌شوند و تو باید پیش از پر شدن ستون‌ها تصمیم بگیری.</p>
+
+          <ol class="hero-points">
+            <li><span class="num" aria-hidden="true">۰۱</span><span>بلوک‌ها ارقام واقعی فساد، نفت و بودجه‌اند، نه عدد تزئینی</span></li>
+            <li><span class="num" aria-hidden="true">۰۲</span><span>بلوک در حال سقوط، بلوک بعدی، زمین بازی و نمودار انباشت در یک صفحه‌اند</span></li>
+            <li><span class="num" aria-hidden="true">۰۳</span><span>هر چه مرحله بالاتر می‌رود، بلوک‌ها سریع‌تر می‌افتند</span></li>
+          </ol>
+
+          <div class="hero-actions">
+            <a id="start-btn" class="btn-primary btn-lg" href="play.html">شروع بازی</a>
+            <a class="btn-secondary btn-lg" href="data.html">داده‌ها و منابع</a>
+          </div>
+          <p class="cta-help">پیش‌فرض نمایش به دلار است؛ داخل بازی با یک دکمه به تومان (همت) سوییچ کن. با صفحه‌کلید یا لمس بازی می‌شود.</p>
+        </div>
+
+        <aside class="hero-stats" aria-label="خلاصهٔ داده‌ها">
+          <div class="stat hero-stat">
+            <span class="stat-k">جمع پرونده‌های فساد این فهرست</span>
+            <strong class="stat-v"><span data-stat="corruption-hmlt">—</span> <small>همت</small></strong>
+            <span class="stat-sub">≈ <span data-stat="corruption-usd">—</span> میلیارد دلار با نرخ دلار روزِ هر خبر</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-k">بلوک واقعی</span>
+              <strong class="stat-v" data-stat="blocks">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-k">پروندهٔ فساد</span>
+              <strong class="stat-v" data-stat="cases">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-k">دستهٔ داده</span>
+              <strong class="stat-v" data-stat="categories">—</strong>
+            </div>
+          </div>
+          <a class="stat-link" href="data.html">فهرست کامل، تاریخ خبر، نرخ دلار و منبع هر رقم ←</a>
+        </aside>
+      </section>
+
+      <section class="how-band" aria-labelledby="how-title">
+        <div class="section-head">
+          <span class="panel-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>قواعد بازی</span></span>
+          <h2 id="how-title">سه قدم تا انباشت عددها</h2>
+        </div>
+        <ol class="how-grid">
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">۰۱</span>
+            <h3>بلوک‌ها می‌افتند</h3>
+            <p>هر خانهٔ زمین یک واحد واقعی ارزش دارد و هر بلوک به اندازهٔ رقم خودش خانه می‌گیرد: از پرونده‌های چند همتی تا فروش نفت.</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">۰۲</span>
+            <h3>ردیف را پر و پاک کن</h3>
+            <p>بلوک‌ها را بچرخان و جابه‌جا کن؛ ردیف کامل از عددها پاک می‌شود و امتیاز «پاک‌شده» بالا می‌رود. اگر ستون‌ها پر شوند، بازی تمام است.</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">۰۳</span>
+            <h3>سرعت بالا می‌رود</h3>
+            <p>با هر مرحله، فاصلهٔ افتادن بلوک‌ها کمتر می‌شود و باید سریع‌تر تصمیم بگیری. رکوردت در همین مرورگر می‌ماند.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="home-cta" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">آماده‌ای زمین را پر و خالی کنی؟</h2>
+          <p>بازی تمام‌صفحه است؛ روی موبایل با دکمه‌های لمسی و روی کامپیوتر با صفحه‌کلید.</p>
+        </div>
+        <a class="btn-primary btn-lg" href="play.html">شروع بازی</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Rentris</strong> — تتریسِ داده‌های رانت و فساد در ایران.
+        ایده و فرم بازی از
+        <a href="https://informationisbeautiful.net/visualizations/debtris/" target="_blank" rel="noopener">Debtris — Information is Beautiful</a>
+        (اثر دیوید مک‌کندلس) گرفته شده است.
+        فهرست داده‌ها، منبع هر رقم و روش محاسبه در
+        <a href="data.html">صفحهٔ داده‌ها و منابع</a>
+        آمده است. فونت فارسی:
+        <a href="https://rastikerdar.github.io/vazir-code-font/" target="_blank" rel="noopener">وزیرکد</a>.
+        ساختهٔ <a href="https://github.com/alirezach" target="_blank" rel="noopener">Alireza Chamanzar</a> ·
+        <a href="https://www.linkedin.com/in/alirezachamanzar/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/alirezach/rentris" target="_blank" rel="noopener">github.com/alirezach/rentris</a>.
+      </p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
