@@ -1611,14 +1611,14 @@ a.btn-primary { text-decoration: none; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 /* ---------- Play page (full-screen game) ---------- */
-.page-play { height: 100vh; height: 100dvh; overflow: hidden; }
+.page-play { height: 100vh; height: 100dvh; height: var(--app-h, 100dvh); overflow: hidden; }
 
 .page-play .app { min-height: 0; height: 100%; }
 
 .play-topbar {
   flex: none;
   min-height: 0;
-  padding: 6px clamp(8px, 2vw, 20px);
+  padding: calc(6px + env(safe-area-inset-top)) clamp(8px, 2vw, 20px) 6px;
   gap: 8px;
 }
 
@@ -1907,7 +1907,12 @@ a.btn-primary { text-decoration: none; }
 
 .page-play .board-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-h, 100dvh);
   z-index: 90;
   align-items: center;
   justify-content: center;
@@ -1921,6 +1926,7 @@ a.btn-primary { text-decoration: none; }
 .page-play .overlay-inner {
   width: min(520px, 100%);
   max-height: calc(100dvh - 28px);
+  max-height: calc(var(--app-h, 100dvh) - 28px);
   overflow-y: auto;
   padding: 20px 16px;
   background: linear-gradient(165deg, rgba(22, 31, 45, .98), rgba(13, 19, 30, .99));

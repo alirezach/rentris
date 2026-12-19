@@ -613,7 +613,14 @@
     context.stroke();
   }
 
+  function syncViewport() {
+    const vv = window.visualViewport;
+    const h = Math.round((vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 0);
+    if (h > 0) document.documentElement.style.setProperty("--app-h", `${h}px`);
+  }
+
   function layout() {
+    syncViewport();
     if (!ctx) ctx = els.well.getContext("2d");
     const wrapWidth = els.wellWrap.clientWidth || 320;
     const wrapHeight = els.wellWrap.clientHeight || 420;
@@ -1562,7 +1569,12 @@
     bindTouchControls();
 
     window.addEventListener("resize", () => layout());
-    window.addEventListener("orientationchange", () => setTimeout(layout, 120));
+    window.addEventListener("orientationchange", () => {
+      layout();
+      setTimeout(layout, 120);
+      setTimeout(layout, 450);
+    });
+    window.visualViewport?.addEventListener("resize", () => layout());
     if (typeof ResizeObserver === "function") {
       new ResizeObserver(() => layout()).observe(els.wellWrap);
     }
