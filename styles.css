@@ -720,7 +720,7 @@ button { font-family: inherit; }
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 10px;
-  touch-action: manipulation;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -2121,4 +2121,9 @@ a.btn-primary { text-decoration: none; }
   .page-play .touch-btn { min-height: 44px; }
   .play-hud { grid-template-columns: 1.5fr 1.2fr .7fr .8fr; }
   .play-hud .hud-item:first-child .hud-v small { display: none; }
+}
+
+/* Touch devices keep on-screen controls at any width (landscape phones, tablets). */
+@media (hover: none), (pointer: coarse) {
+  .page-play .touch-row { display: grid; }
 }
