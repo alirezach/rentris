@@ -1387,26 +1387,65 @@
     }
   });
 
+  const TOUCH_SUPPORTED = "ontouchstart" in window || (navigator.maxTouchPoints || 0) > 0;
+
   function bindHoldButton(button, onDown, onUp) {
-    let active = null;
-    const down = (event) => {
-      if (active !== null) return;
-      event.preventDefault();
-      active = event.pointerId;
-      try { button.setPointerCapture?.(event.pointerId); } catch (_) {}
+    let touchId = null;
+    let pointerId = null;
+    let held = false;
+    const start = () => {
+      if (held) return;
+      held = true;
       onDown();
     };
-    const up = (event) => {
-      if (active === null) return;
-      if (event && event.pointerId !== undefined && event.pointerId !== active) return;
-      const id = active;
-      active = null;
-      try { button.releasePointerCapture?.(id); } catch (_) {}
+    const stop = () => {
+      if (!held) return;
+      held = false;
       onUp?.();
     };
-    button.addEventListener("pointerdown", down);
-    window.addEventListener("pointerup", up);
-    window.addEventListener("pointercancel", up);
+
+    button.addEventListener("touchstart", (event) => {
+      if (!event.changedTouches || event.changedTouches.length === 0) return;
+      const touch = event.changedTouches[0];
+      if (touchId !== null && touchId !== touch.identifier) return;
+      event.preventDefault();
+      touchId = touch.identifier;
+      start();
+    }, { passive: false });
+
+    const touchEnd = (event) => {
+      if (touchId === null) return;
+      for (const touch of event.changedTouches || []) {
+        if (touch.identifier === touchId) {
+          touchId = null;
+          stop();
+          break;
+        }
+      }
+    };
+    window.addEventListener("touchend", touchEnd);
+    window.addEventListener("touchcancel", touchEnd);
+
+    button.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch" && TOUCH_SUPPORTED) return;
+      if (typeof event.button === "number" && event.button !== 0) return;
+      if (pointerId !== null) return;
+      event.preventDefault();
+      pointerId = event.pointerId;
+      try { button.setPointerCapture?.(event.pointerId); } catch (_) {}
+      start();
+    });
+
+    const pointerEnd = (event) => {
+      if (pointerId === null) return;
+      if (event && event.pointerId !== undefined && event.pointerId !== pointerId) return;
+      const id = pointerId;
+      pointerId = null;
+      try { button.releasePointerCapture?.(id); } catch (_) {}
+      stop();
+    };
+    window.addEventListener("pointerup", pointerEnd);
+    window.addEventListener("pointercancel", pointerEnd);
     button.addEventListener("contextmenu", (event) => event.preventDefault());
   }
 
@@ -1422,14 +1461,27 @@
     });
 
     const tap = (button, action) => {
-      let last = 0;
-      button.addEventListener("pointerdown", (event) => {
+      let lastPointer = -1e9;
+      let lastTouch = -1e9;
+
+      button.addEventListener("touchstart", (event) => {
+        if (!event.changedTouches || event.changedTouches.length === 0) return;
         event.preventDefault();
-        last = performance.now();
+        lastTouch = performance.now();
+        action();
+      }, { passive: false });
+
+      button.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch" && TOUCH_SUPPORTED) return;
+        if (typeof event.button === "number" && event.button !== 0) return;
+        event.preventDefault();
+        lastPointer = performance.now();
         action();
       });
+
       button.addEventListener("click", (event) => {
-        if (performance.now() - last < 700) return;
+        const now = performance.now();
+        if (now - lastPointer < 700 || now - lastTouch < 700) return;
         event.preventDefault();
         action();
       });
