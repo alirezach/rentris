@@ -624,9 +624,10 @@
     if (!ctx) ctx = els.well.getContext("2d");
     const wrapWidth = els.wellWrap.clientWidth || 320;
     const wrapHeight = els.wellWrap.clientHeight || 420;
-    const availW = Math.max(160, wrapWidth - 16);
-    const availH = Math.max(240, wrapHeight - 16);
-    const cell = Math.max(7, Math.floor(Math.min(availW / COLS, availH / ROWS)));
+    const style = getComputedStyle(els.wellWrap);
+    const availW = Math.max(1, wrapWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    const availH = Math.max(1, wrapHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+    const cell = Math.max(1, Math.min(availW / COLS, availH / ROWS));
     const dpr = window.devicePixelRatio || 1;
 
     CELL = cell;
@@ -1394,66 +1395,70 @@
     }
   });
 
-  const TOUCH_SUPPORTED = "ontouchstart" in window || (navigator.maxTouchPoints || 0) > 0;
+  function bindContact(element, onStart, onMove, onEnd) {
+    let active = null;
+    const start = (id, point, event) => {
+      if (active !== null) return;
+      event.preventDefault();
+      active = id;
+      onStart(point);
+    };
+    const move = (id, point, event) => {
+      if (id !== active) return;
+      event.preventDefault();
+      onMove?.(point);
+    };
+    const end = (id, cancelled = false) => {
+      if (id !== active || active === null) return;
+      active = null;
+      onEnd?.(cancelled);
+    };
+    if (window.PointerEvent) {
+      element.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || active !== null) return;
+        start(event.pointerId, event, event);
+        try { element.setPointerCapture(event.pointerId); } catch (_) {}
+      });
+      element.addEventListener("pointermove", (event) => move(event.pointerId, event, event));
+      window.addEventListener("pointerup", (event) => end(event.pointerId));
+      window.addEventListener("pointercancel", (event) => end(event.pointerId, true));
+      element.addEventListener("lostpointercapture", (event) => end(event.pointerId, true));
+    } else {
+      element.addEventListener("touchstart", (event) => {
+        const touch = event.changedTouches[0];
+        if (touch) start(touch.identifier, touch, event);
+      }, { passive: false });
+      element.addEventListener("touchmove", (event) => {
+        for (const touch of event.changedTouches) move(touch.identifier, touch, event);
+      }, { passive: false });
+      for (const type of ["touchend", "touchcancel"]) {
+        window.addEventListener(type, (event) => {
+          for (const touch of event.changedTouches) end(touch.identifier, type === "touchcancel");
+        });
+      }
+    }
+    window.addEventListener("blur", () => end(active, true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) end(active, true);
+    });
+    element.addEventListener("contextmenu", (event) => event.preventDefault());
+  }
 
   function bindHoldButton(button, onDown, onUp) {
-    let touchId = null;
-    let pointerId = null;
-    let held = false;
-    const start = () => {
-      if (held) return;
-      held = true;
+    let lastContact = -Infinity;
+    bindContact(button, () => {
+      lastContact = performance.now();
       onDown();
-    };
-    const stop = () => {
-      if (!held) return;
-      held = false;
+    }, null, () => {
+      lastContact = performance.now();
       onUp?.();
-    };
-
-    button.addEventListener("touchstart", (event) => {
-      if (!event.changedTouches || event.changedTouches.length === 0) return;
-      const touch = event.changedTouches[0];
-      if (touchId !== null && touchId !== touch.identifier) return;
-      event.preventDefault();
-      touchId = touch.identifier;
-      start();
-    }, { passive: false });
-
-    const touchEnd = (event) => {
-      if (touchId === null) return;
-      for (const touch of event.changedTouches || []) {
-        if (touch.identifier === touchId) {
-          touchId = null;
-          stop();
-          break;
-        }
-      }
-    };
-    window.addEventListener("touchend", touchEnd);
-    window.addEventListener("touchcancel", touchEnd);
-
-    button.addEventListener("pointerdown", (event) => {
-      if (event.pointerType === "touch" && TOUCH_SUPPORTED) return;
-      if (typeof event.button === "number" && event.button !== 0) return;
-      if (pointerId !== null) return;
-      event.preventDefault();
-      pointerId = event.pointerId;
-      try { button.setPointerCapture?.(event.pointerId); } catch (_) {}
-      start();
     });
-
-    const pointerEnd = (event) => {
-      if (pointerId === null) return;
-      if (event && event.pointerId !== undefined && event.pointerId !== pointerId) return;
-      const id = pointerId;
-      pointerId = null;
-      try { button.releasePointerCapture?.(id); } catch (_) {}
-      stop();
-    };
-    window.addEventListener("pointerup", pointerEnd);
-    window.addEventListener("pointercancel", pointerEnd);
-    button.addEventListener("contextmenu", (event) => event.preventDefault());
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (event.detail !== 0 && performance.now() - lastContact < 700) return;
+      onDown();
+      onUp?.();
+    });
   }
 
   function bindTouchControls() {
@@ -1466,35 +1471,41 @@
       input.down = false;
       input.downT = 0;
     });
+    bindHoldButton(els.touch.rotate, () => rotate(1));
+    bindHoldButton(els.touch.drop, () => hardDrop());
 
-    const tap = (button, action) => {
-      let lastPointer = -1e9;
-      let lastTouch = -1e9;
-
-      button.addEventListener("touchstart", (event) => {
-        if (!event.changedTouches || event.changedTouches.length === 0) return;
-        event.preventDefault();
-        lastTouch = performance.now();
-        action();
-      }, { passive: false });
-
-      button.addEventListener("pointerdown", (event) => {
-        if (event.pointerType === "touch" && TOUCH_SUPPORTED) return;
-        if (typeof event.button === "number" && event.button !== 0) return;
-        event.preventDefault();
-        lastPointer = performance.now();
-        action();
-      });
-
-      button.addEventListener("click", (event) => {
-        const now = performance.now();
-        if (now - lastPointer < 700 || now - lastTouch < 700) return;
-        event.preventDefault();
-        action();
-      });
-    };
-    tap(els.touch.rotate, () => rotate(1));
-    tap(els.touch.drop, () => hardDrop());
+    let gesture = null;
+    bindContact(els.wellWrap, (point) => {
+      gesture = S.state === "play" ? {
+        x: point.clientX, y: point.clientY, moved: false, piece: S.piece
+      } : null;
+    }, (point) => {
+      if (!gesture || S.state !== "play" || S.piece !== gesture.piece) return;
+      const step = Math.max(12, CELL);
+      const dx = point.clientX - gesture.x;
+      const dy = point.clientY - gesture.y;
+      if (Math.abs(dx) >= step) {
+        const dir = Math.sign(dx);
+        const count = Math.min(COLS, Math.floor(Math.abs(dx) / step));
+        for (let i = 0; i < count; i++) playerMove(dir);
+        gesture.x += dir * count * step;
+        gesture.moved = true;
+      }
+      if (dy >= step) {
+        const count = Math.min(ROWS, Math.floor(dy / step));
+        for (let i = 0; i < count; i++) {
+          if (!tryMove(0, 1)) break;
+        }
+        S.dirty = true;
+        gesture.y += count * step;
+        gesture.moved = true;
+      } else if (dy <= -step) {
+        gesture.moved = true;
+      }
+    }, (cancelled) => {
+      if (!cancelled && S.state === "play" && gesture && !gesture.moved && S.piece === gesture.piece) rotate(1);
+      gesture = null;
+    });
   }
 
   function updateUnitCopy() {

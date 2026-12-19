@@ -41,6 +41,8 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -538,7 +540,6 @@ button { font-family: inherit; }
 #well {
   display: block;
   max-width: 100%;
-  transition: width .45s cubic-bezier(.2, .8, .2, 1), height .45s cubic-bezier(.2, .8, .2, 1);
 }
 
 .board-col:focus-visible {
@@ -1611,7 +1612,7 @@ a.btn-primary { text-decoration: none; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 /* ---------- Play page (full-screen game) ---------- */
-.page-play { height: 100vh; height: 100dvh; height: var(--app-h, 100dvh); overflow: hidden; }
+.page-play { height: 100vh; height: var(--app-h, 100vh); height: 100dvh; height: 100svh; overflow: hidden; }
 
 .page-play .app { min-height: 0; height: 100%; }
 
@@ -1858,7 +1859,11 @@ a.btn-primary { text-decoration: none; }
     -webkit-line-clamp: 1;
   }
 
-  .play-side .next-card { padding: 6px 8px; }
+  .play-side .next-card { padding: 6px 8px; min-width: 0; }
+  .play-side .next-body { width: 100%; min-width: 0; }
+  .play-side .next-txt { min-width: 0; overflow-wrap: anywhere; }
+  .play-side .next-txt strong { max-width: 100%; font-size: clamp(13px, 4vw, 18px); }
+  .page-play .well-wrap { touch-action: none; user-select: none; -webkit-user-select: none; }
 
   .play-side .panel-head { margin-bottom: 4px; flex-wrap: nowrap; }
 
@@ -1911,8 +1916,9 @@ a.btn-primary { text-decoration: none; }
   left: 0;
   right: 0;
   height: 100vh;
+  height: var(--app-h, 100vh);
   height: 100dvh;
-  height: var(--app-h, 100dvh);
+  height: 100svh;
   z-index: 90;
   align-items: center;
   justify-content: center;
