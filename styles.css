@@ -1890,9 +1890,18 @@ a.btn-primary { text-decoration: none; }
   .play-side #next-source { flex-basis: 100%; margin-top: 0; }
 }
 
-.page-play .touch-row { flex: none; gap: 6px; }
+.page-play .touch-row { flex: none; gap: 6px; touch-action: none; }
 
-.page-play .touch-btn { min-height: 50px; padding: 5px 3px; gap: 2px; font-size: 10px; }
+.page-play .touch-btn {
+  min-height: 50px;
+  padding: 5px 3px;
+  gap: 2px;
+  font-size: 10px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
 
 .page-play .touch-btn svg { width: 18px; height: 18px; }
 

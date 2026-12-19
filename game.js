@@ -1258,6 +1258,8 @@
   const input = { moveDir: 0, moveT: 0, left: false, right: false, down: false, downT: 0 };
 
   function pressMove(dir) {
+    if (dir < 0) input.left = true;
+    if (dir > 0) input.right = true;
     input.moveDir = dir;
     input.moveT = 0;
     playerMove(dir);
@@ -1386,16 +1388,25 @@
   });
 
   function bindHoldButton(button, onDown, onUp) {
+    let active = null;
     const down = (event) => {
+      if (active !== null) return;
       event.preventDefault();
-      button.setPointerCapture?.(event.pointerId);
+      active = event.pointerId;
+      try { button.setPointerCapture?.(event.pointerId); } catch (_) {}
       onDown();
     };
-    const up = () => onUp?.();
+    const up = (event) => {
+      if (active === null) return;
+      if (event && event.pointerId !== undefined && event.pointerId !== active) return;
+      const id = active;
+      active = null;
+      try { button.releasePointerCapture?.(id); } catch (_) {}
+      onUp?.();
+    };
     button.addEventListener("pointerdown", down);
-    button.addEventListener("pointerup", up);
-    button.addEventListener("pointercancel", up);
-    button.addEventListener("pointerleave", up);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
     button.addEventListener("contextmenu", (event) => event.preventDefault());
   }
 
@@ -1411,7 +1422,14 @@
     });
 
     const tap = (button, action) => {
+      let last = 0;
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        last = performance.now();
+        action();
+      });
       button.addEventListener("click", (event) => {
+        if (performance.now() - last < 700) return;
         event.preventDefault();
         action();
       });
