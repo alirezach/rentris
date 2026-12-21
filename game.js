@@ -15,6 +15,7 @@
     pause: $("pause-btn"),
     sound: $("sound-btn"),
     currency: $("currency-btn"),
+    fullscreen: $("fullscreen-btn"),
     clearScores: $("clear-scores-btn"),
     board: $("board-card"),
     wellWrap: $("well-wrap"),
@@ -1551,6 +1552,64 @@
     els.sound.setAttribute("aria-label", on ? "خاموش کردن صدا" : "روشن کردن صدا");
   }
 
+  function fsElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isFullscreen() {
+    return !!fsElement() || els.body.classList.contains("is-faux-fullscreen");
+  }
+
+  function syncFullscreen() {
+    if (!els.fullscreen) return;
+    const on = isFullscreen();
+    els.fullscreen.setAttribute("aria-pressed", String(on));
+    const label = on ? "خروج از حالت تمام‌صفحه" : "ورود به حالت تمام‌صفحه";
+    els.fullscreen.title = label;
+    els.fullscreen.setAttribute("aria-label", label);
+  }
+
+  function toggleFullscreen() {
+    if (!els.fullscreen) return;
+    if (fsElement()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      try { exit?.call(document); } catch {}
+      return;
+    }
+    if (els.body.classList.contains("is-faux-fullscreen")) {
+      els.body.classList.remove("is-faux-fullscreen");
+      syncFullscreen();
+      layout();
+      return;
+    }
+    const root = document.documentElement;
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (request) {
+      try {
+        const result = request.call(root, { navigationUI: "hide" });
+        if (result && typeof result.then === "function") {
+          result.then(() => {
+            syncFullscreen();
+            layout();
+            setTimeout(layout, 150);
+            setTimeout(layout, 400);
+          }).catch(() => {
+            els.body.classList.add("is-faux-fullscreen");
+            syncFullscreen();
+            layout();
+          });
+        } else {
+          syncFullscreen();
+          layout();
+        }
+        return;
+      } catch {}
+    }
+    els.body.classList.add("is-faux-fullscreen");
+    syncFullscreen();
+    layout();
+  }
+
   function bindUi() {
     els.start?.addEventListener("click", () => {
       if (S.state === "play") togglePause();
@@ -1569,6 +1628,24 @@
     });
 
     els.currency.addEventListener("click", () => syncCurrency());
+
+    els.fullscreen?.addEventListener("click", toggleFullscreen);
+    ["fullscreenchange", "webkitfullscreenchange"].forEach((type) => {
+      document.addEventListener(type, () => {
+        if (!fsElement()) els.body.classList.remove("is-faux-fullscreen");
+        syncFullscreen();
+        layout();
+        setTimeout(layout, 150);
+        setTimeout(layout, 400);
+      });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && els.body.classList.contains("is-faux-fullscreen")) {
+        els.body.classList.remove("is-faux-fullscreen");
+        syncFullscreen();
+        layout();
+      }
+    });
 
     els.clearScores.addEventListener("click", () => {
       saveScores([]);
